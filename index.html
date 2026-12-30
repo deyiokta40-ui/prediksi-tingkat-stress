@@ -1,0 +1,50 @@
+export const SYMPTOM_QUESTIONS = [
+  { code: 'G01', group: 'A', title: 'Terganggunya waktu tidur (sulit tidur karena memikirkan skripsi)' },
+  { code: 'G02', group: 'A', title: 'Perubahan waktu makan dan gejala fisik / lelah emosional karena skripsi' },
+  { code: 'G03', group: 'A', title: 'Perubahan suasana hati (mudah marah, cemas masa depan setelah lulus)' },
+  { code: 'G04', group: 'A', title: 'Sulit konsentrasi, bingung, pikiran negatif, dan menunda pengerjaan' },
+  { code: 'G05', group: 'A', title: 'Merasa kewalahan dan kurang dukungan sosial / pembimbing' },
+  { code: 'G06', group: 'B', title: 'Kecemasan akibat perubahan pola/sistem pendidikan pasca pandemi' },
+  { code: 'G07', group: 'B', title: 'Masalah akademik dan hambatan teknis pengerjaan skripsi' },
+  { code: 'G08', group: 'B', title: 'Kesulitan/gangguan psikologis akibat adaptasi lingkungan belajar' }
+];
+
+const INTENSITY_WEIGHT = { ringan: 0.7, sedang: 1.0, berat: 1.3 };
+
+export function evaluateForwardChaining(state) {
+  const factsYes = [];
+  let weightedCount = 0;
+
+  for (const q of SYMPTOM_QUESTIONS) {
+    const ans = state.answers[q.code];
+    if (ans?.value === 'Ya') {
+      factsYes.push(q.code);
+      weightedCount += INTENSITY_WEIGHT[ans.intensity] ?? 1.0;
+    }
+  }
+
+  const hasA = ['G01', 'G02', 'G03', 'G04', 'G05'].some(c => state.answers[c]?.value === 'Ya');
+  const hasB = ['G06', 'G07', 'G08'].some(c => state.answers[c]?.value === 'Ya');
+  const hasR3Combo =
+    state.answers.G01?.value === 'Ya' &&
+    state.answers.G04?.value === 'Ya' &&
+    state.answers.G07?.value === 'Ya';
+
+  const firedRules = [];
+  if (hasA) firedRules.push({ code: 'R1', desc: 'IF G01..G05 THEN Stres Akademik Skripsi' });
+  if (hasB) firedRules.push({ code: 'R2', desc: 'IF G06..G08 THEN Stres Adaptasi & Hambatan' });
+  if (hasR3Combo) firedRules.push({ code: 'R3', desc: 'IF G01 AND G04 AND G07 THEN Prioritas Konseling ITPA' });
+
+  const g09 = state.g09Touched ? Number(state.g09) : 0;
+  const g10 = state.g10Touched ? Number(state.g10) : 0;
+  const yesCount = factsYes.length;
+
+  let category = 'Stres Rendah';
+  if (hasR3Combo || yesCount >= 6 || weightedCount >= 6.5 || g09 >= 70 || g10 >= 4.0) {
+    category = 'Stres Tinggi';
+  } else if (yesCount >= 3 || weightedCount >= 3.0 || g09 >= 40 || g10 >= 3.0) {
+    category = 'Stres Sedang';
+  }
+
+  return { factsYes, yesCount, weightedCount, firedRules, category, hasR3Combo };
+}

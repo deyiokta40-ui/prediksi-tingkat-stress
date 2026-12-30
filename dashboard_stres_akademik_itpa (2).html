@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Prediksi Stres Akademik - ITPA</title>
+<style>
+:root{--navy:#252b63;--purple:#554bb5;--lav:#f1efff;--ink:#17183f;--muted:#69708a;--line:#e2e4f3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f6f7ff;color:var(--ink)}
+.layout{display:flex;min-height:100vh}.sidebar{width:245px;background:linear-gradient(180deg,#252b63,#353b7c);color:#fff;padding:28px 18px;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:12px;padding:5px 8px 35px}.brand-mark{width:45px;height:45px;border:2px solid #cfd2ff;border-radius:50%;display:grid;place-items:center;font-weight:800}.brand strong{font-size:22px}.brand small{display:block;opacity:.8;margin-top:3px}
+nav a{display:block;color:#e9eaff;text-decoration:none;padding:14px 16px;border-radius:12px;margin:7px 0;font-weight:600}nav a.active,nav a:hover{background:#625bc6;color:#fff}.side-note{margin:55px 12px 0;color:#d9dcff;line-height:1.7;font-style:italic;text-align:center}
+main{flex:1;padding:32px;min-width:0}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:25px}.top h1{font-size:clamp(24px,3vw,34px);margin:0 0 8px}.top p{margin:0;color:var(--muted)}.date{background:#e8e6ff;color:#403a9b;padding:10px 15px;border-radius:30px;font-size:13px;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}.stat,.panel{background:var(--white);border:1px solid var(--line);border-radius:17px;box-shadow:0 5px 20px rgba(39,43,100,.04)}.stat{padding:20px 22px}.stat span{color:var(--muted);font-size:14px}.stat b{display:block;font-size:28px;margin-top:8px}.stat small{color:var(--muted)}
+.columns{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start}.panel{overflow:hidden}.panel-head{background:linear-gradient(100deg,#5149ae,#393875);color:#fff;padding:17px 21px;font-size:19px;font-weight:700}.panel-body{padding:20px}
+.intro{color:var(--muted);font-size:14px;margin:0 0 14px;line-height:1.5}.symptom{display:flex;gap:12px;align-items:flex-start;padding:13px 2px;border-bottom:1px solid var(--line);cursor:pointer}.symptom:last-of-type{border-bottom:0}.symptom input{width:18px;height:18px;accent-color:var(--purple);margin-top:2px;flex-shrink:0}.code{background:#efedff;color:#39358c;font-weight:800;border-radius:7px;padding:4px 8px;font-size:12px;white-space:nowrap}.symptom-text{font-size:14px;line-height:1.45}
+button{border:0;border-radius:11px;background:var(--purple);color:white;padding:14px 20px;font-weight:700;font-size:15px;cursor:pointer;width:100%;margin-top:18px}button:hover{background:#403995}.secondary{background:#eeedff;color:#39358c;margin-top:9px}
+.result-box{background:#f0efff;border:1px solid #dedcff;border-radius:14px;padding:18px;margin-bottom:16px}.result-box h3{margin:0 0 9px}.result-box p{margin:0;color:#555c78;line-height:1.55;font-size:14px}.result-placeholder{background:#fafaff;border:1px dashed #c9c9e8;border-radius:12px;padding:20px;text-align:center;color:var(--muted);line-height:1.6}
+.detail{border:1px solid var(--line);border-radius:13px;padding:16px;margin-top:14px}.detail h3{font-size:16px;margin:0 0 12px}.detail p{font-size:14px;margin:8px 0;color:#414663}.pill{display:inline-block;padding:5px 9px;border-radius:20px;background:#f0efff;color:#433c9b;font-size:12px;font-weight:700}
+.notice{font-size:12px;color:#777d95;line-height:1.55;margin-top:15px}.selected-list{margin:10px 0 0;padding-left:20px;font-size:13px;line-height:1.7}
+@media(max-width:950px){.sidebar{width:205px}.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.layout{display:block}.sidebar{width:100%;padding:16px}.brand{padding-bottom:12px}nav{display:flex;overflow:auto;gap:5px}nav a{white-space:nowrap;margin:0;padding:10px}.side-note{display:none}main{padding:18px}.top{display:block}.date{display:inline-block;margin-top:14px}.stats{grid-template-columns:1fr}.panel-body{padding:15px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">ITPA</div><div><strong>ITPA</strong><small>Institut Teknologi Pagar Alam</small></div></div>
+  <nav>
+    <a class="active" href="#dashboard">▦ &nbsp; Dashboard</a>
+    <a href="#diagnosa">☑ &nbsp; Diagnosa</a>
+    <a href="#tentang">ⓘ &nbsp; Tentang Sistem</a>
+    <a href="#panduan">▤ &nbsp; Panduan</a>
+  </nav>
+  <div class="side-note">“Kenali tingkat stresmu, raih keseimbangan dalam menyelesaikan skripsi.”</div>
+</aside>
+<main id="dashboard">
+  <header class="top">
+    <div><h1>Sistem Prediksi Tingkat Stres Akademik</h1><p>Mahasiswa ITPA menjelang skripsi</p></div>
+    <div class="date" id="today">Dashboard Mahasiswa</div>
+  </header>
+  <section class="stats">
+    <div class="stat"><span>Total indikator gejala</span><b>10</b><small>G01–G10</small></div>
+    <div class="stat"><span>Kategori tingkat stres</span><b>3</b><small>Rendah, Sedang, Tinggi</small></div>
+    <div class="stat"><span>Metode penelitian</span><b style="font-size:20px">Naïve Bayes</b><small>Perbandingan dengan Decision Tree</small></div>
+  </section>
+  <section class="columns">
+    <div class="panel" id="diagnosa">
+      <div class="panel-head">☑ &nbsp; Formulir Gejala</div>
+      <div class="panel-body">
+        <p class="intro">Pilih gejala atau kondisi yang dialami saat menghadapi proses penyusunan skripsi. Pilih berdasarkan keadaan yang benar-benar dirasakan.</p>
+        <form id="symptomForm">
+          <label class="symptom"><input type="checkbox" value="G01"><span class="code">G01</span><span class="symptom-text">Terganggunya waktu tidur (sulit tidur karena memikirkan skripsi).</span></label>
+          <label class="symptom"><input type="checkbox" value="G02"><span class="code">G02</span><span class="symptom-text">Perubahan waktu makan dan gejala fisik lainnya atau merasa lelah secara emosional karena skripsi.</span></label>
+          <label class="symptom"><input type="checkbox" value="G03"><span class="code">G03</span><span class="symptom-text">Perubahan suasana hati (mudah marah, cemas tentang masa depan setelah lulus).</span></label>
+          <label class="symptom"><input type="checkbox" value="G04"><span class="code">G04</span><span class="symptom-text">Tidak mampu berkonsentrasi, merasa bingung, meningkatnya pikiran negatif, sulit mengatur waktu, dan menunda pengerjaan.</span></label>
+          <label class="symptom"><input type="checkbox" value="G05"><span class="code">G05</span><span class="symptom-text">Perasaan kewalahan memikirkan skripsi serta tingkat kepuasan atau dukungan sosial dari teman, keluarga, dan dosen pembimbing.</span></label>
+          <label class="symptom"><input type="checkbox" value="G06"><span class="code">G06</span><span class="symptom-text">Tingginya tingkat kecemasan akibat perubahan pola dan sistem pendidikan pascapandemi COVID-19.</span></label>
+          <label class="symptom"><input type="checkbox" value="G07"><span class="code">G07</span><span class="symptom-text">Masalah akademik dan hambatan dalam proses pengerjaan tugas akhir atau skripsi yang memicu tekanan mental.</span></label>
+          <label class="symptom"><input type="checkbox" value="G08"><span class="code">G08</span><span class="symptom-text">Kesulitan atau gangguan psikologis akibat adaptasi lingkungan belajar.</span></label>
+          <label class="symptom"><input type="checkbox" value="G09"><span class="code">G09</span><span class="symptom-text">Indikator skor kuesioner dari jawaban terkait tekanan dan kecemasan selama perkuliahan.</span></label>
+          <label class="symptom"><input type="checkbox" value="G10"><span class="code">G10</span><span class="symptom-text">Faktor pemicu stres yang diidentifikasi melalui penilaian skala Likert dari 8 butir pertanyaan kuesioner.</span></label>
+          <button type="submit">Tampilkan Gejala Terpilih</button>
+          <button type="reset" class="secondary">Reset Pilihan</button>
+        </form>
+      </div>
+    </div>
+    <div class="panel" id="hasil">
+      <div class="panel-head">▥ &nbsp; Hasil Analisis</div>
+      <div class="panel-body">
+        <div class="result-box"><h3>Hasil prediksi tingkat stres</h3><p id="resultText">Belum ada analisis. Silakan pilih gejala pada formulir, lalu klik tombol untuk melihat ringkasannya.</p></div>
+        <div class="detail">
+          <h3>Detail input</h3>
+          <p>Jumlah gejala dipilih: <strong id="count">0</strong> dari 10</p>
+          <p>Kode gejala: <span id="codes" class="pill">Belum dipilih</span></p>
+          <ul class="selected-list" id="selectedList"></ul>
+        </div>
+        <div class="detail" id="tentang"><h3>Metode klasifikasi</h3><p><strong>Naïve Bayes:</strong> klasifikasi berdasarkan probabilitas kelas.</p><p><strong>Decision Tree:</strong> klasifikasi berdasarkan aturan percabangan yang dipelajari dari data.</p></div>
+        <div class="detail" id="panduan"><h3>Panduan penggunaan</h3><p>1. Baca setiap indikator gejala.</p><p>2. Centang kondisi yang sesuai.</p><p>3. Klik “Tampilkan Gejala Terpilih”.</p><p>4. Untuk memperoleh prediksi, hubungkan halaman ini dengan model Naïve Bayes dan Decision Tree yang telah dilatih.</p></div>
+        <p class="notice">Penting: halaman HTML ini merupakan antarmuka input dan ringkasan gejala. Halaman ini belum menghitung kategori stres. Prediksi yang valid harus berasal dari model terlatih dan label data penelitian, bukan dari jumlah centang atau aturan perkiraan. Hasil bukan diagnosis klinis.</p>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+<script>
+const names = {
+G01:"Gangguan waktu tidur karena memikirkan skripsi",
+G02:"Perubahan waktu makan atau kelelahan emosional",
+G03:"Perubahan suasana hati, mudah marah, atau cemas",
+G04:"Sulit berkonsentrasi, bingung, dan pikiran negatif",
+G05:"Merasa kewalahan dan dukungan sosial",
+G06:"Kecemasan akibat perubahan pola dan sistem pendidikan",
+G07:"Masalah akademik dan hambatan pengerjaan skripsi",
+G08:"Kesulitan psikologis akibat adaptasi lingkungan belajar",
+G09:"Indikator skor kuesioner tekanan dan kecemasan",
+G10:"Faktor pemicu stres berdasarkan 8 butir skala Likert"
+};
+document.getElementById("today").textContent = new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const form=document.getElementById("symptomForm");
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  const chosen=[...form.querySelectorAll('input[type="checkbox"]:checked')].map(x=>x.value);
+  document.getElementById("count").textContent=chosen.length;
+  document.getElementById("codes").textContent=chosen.length?chosen.join(", "):"Tidak ada";
+  document.getElementById("selectedList").innerHTML=chosen.map(code=>`<li><strong>${code}</strong> — ${names[code]}</li>`).join("");
+  document.getElementById("resultText").textContent=chosen.length
+    ? "Terdapat "+chosen.length+" indikator yang dipilih. Ringkasan gejala berhasil dibuat. Kategori stres belum ditentukan karena perlu dihitung oleh model Naïve Bayes atau Decision Tree yang telah dilatih."
+    : "Belum ada gejala yang dipilih. Silakan pilih gejala terlebih dahulu.";
+  document.getElementById("hasil").scrollIntoView({behavior:"smooth",block:"start"});
+});
+form.addEventListener("reset",()=>setTimeout(()=>{
+ document.getElementById("count").textContent="0";
+ document.getElementById("codes").textContent="Belum dipilih";
+ document.getElementById("selectedList").innerHTML="";
+ document.getElementById("resultText").textContent="Belum ada analisis. Silakan pilih gejala pada formulir, lalu klik tombol untuk melihat ringkasannya.";
+},0));
+</script>
+</body>
+</html>
